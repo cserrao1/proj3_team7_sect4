@@ -1,0 +1,11 @@
+/* Colour palette from the style guide. Every page and component uses these. */
+:root {
+  --black: #1e1e1e;       /* nav bar, buttons, body text */
+  --yellow: #f0d772;      /* links, accents */
+  --yellow-deep: #dbc469; /* Login button, gradient end */
+  --grey: #5e5a5a;        /* secondary text */
+  --light: #d9d9d9;       /* cards, inputs, page backdrop */
+  --ink-2: #2b2b2b;       /* raised surfaces on the black background */
+  --mist: #f1f1ef;        /* quiet background bands on public pages */
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+}

@@ -1,0 +1,198 @@
+/* Public pages: white body under the dark nav bar. Colours come from theme.css. */
+
+.page {
+  min-height: calc(100vh - 72px);
+  padding: 60px 8vw 80px;
+  background: #fff;
+  color: var(--black);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.page h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  margin: 0 0 12px;
+}
+
+.page .lead {
+  font-size: clamp(18px, 2.2vw, 24px);
+  max-width: 700px;
+  margin: 0 0 40px;
+  color: var(--grey);
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.page .card {
+  padding: 28px;
+  border-top: 6px solid var(--yellow);
+  border-radius: 20px;
+  background: var(--light);
+}
+
+.page .card h2, .page .card h3 { margin-top: 0; }
+
+.page .card ul { padding-left: 20px; line-height: 1.8; }
+
+.page .btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 14px;
+  background: var(--black);
+  color: var(--yellow);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.page .btn:hover { background: var(--grey); }
+
+.page .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.faq details {
+  max-width: 800px;
+  margin-bottom: 16px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: var(--light);
+}
+
+.faq summary {
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq p { margin: 14px 0 0; line-height: 1.6; }
+
+/* ---------- forms (contact, login, sign-up) ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 480px;
+}
+
+.form label { font-weight: 600; display: flex; flex-direction: column; gap: 6px; }
+
+.form input, .form textarea, .form select {
+  padding: 12px 14px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--light);
+  color: var(--black);
+  font: inherit;
+  font-size: 17px;
+}
+
+.form input:focus, .form textarea:focus, .form select:focus {
+  outline: none;
+  border-color: var(--black);
+  background: #fff;
+}
+
+.form textarea { min-height: 120px; resize: vertical; }
+
+.form .hint {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--grey);
+}
+
+.form-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #a11d33;
+  color: #fff;
+  font-weight: 600;
+}
+
+.form-alt {
+  margin-top: 28px;
+  font-size: 18px;
+  color: var(--grey);
+}
+
+.form-alt a {
+  color: var(--black);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.form-alt a:hover { text-decoration-color: var(--black); }
+
+.thanks {
+  max-width: 480px;
+  padding: 16px 20px;
+  border-top: 6px solid var(--yellow);
+  border-radius: 14px;
+  background: var(--light);
+}
+
+/* ---------- Log in and Create Account: a centered card in the dashboard's look ---------- */
+.page--login {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px 64px;
+  background: var(--light);
+}
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  overflow: hidden;
+  border: 1px solid #e6e5e5;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(30, 30, 30, 0.08);
+}
+.auth-card__brand {
+  display: flex;
+  justify-content: center;
+  padding: 22px 24px;
+  background: var(--black);
+  border-bottom: 4px solid var(--yellow);
+}
+.auth-card__brand img { height: 40px; width: auto; max-width: 100%; }
+.auth-card__body { padding: 28px 28px 24px; }
+.page--login h1 { font-size: clamp(26px, 5vw, 34px); margin: 0 0 6px; }
+.page--login .lead { font-size: 16px; margin: 0 0 22px; }
+.page--login .form { max-width: none; gap: 14px; }
+.page--login .form label { font-size: 14px; }
+.page--login .form input, .page--login .form select {
+  padding: 10px 12px;
+  border: 1px solid #e6e5e5;
+  background: #f4f4f2;
+  font-size: 16px; /* 16px keeps phones from zooming in on focus */
+}
+.page--login .form input:focus, .page--login .form select:focus { border-color: var(--black); background: #fff; }
+.page--login .form .hint { font-size: 13px; }
+.page--login .form--resend { margin-top: 20px; padding-top: 18px; border-top: 1px solid #e6e5e5; }
+.page--login .btn { box-sizing: border-box; width: 100%; margin-top: 6px; padding: 12px 20px; font-size: 16px; border-radius: 10px; }
+.page--login .form-alt { margin-top: 18px; font-size: 15px; text-align: center; }
+.page--login .form-alt .btn { display: block; text-align: center; }
+@media (max-width: 480px) {
+  .page--login { padding: 20px 10px 40px; }
+  .auth-card__body { padding: 20px 16px 18px; }
+  .auth-card__brand { padding: 16px; }
+  .auth-card__brand img { height: 32px; }
+}

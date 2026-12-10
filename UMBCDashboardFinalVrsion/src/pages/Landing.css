@@ -1,0 +1,306 @@
+/* Landing page. Black and gold come from theme.css; headlines use the display face, body text uses Inter. */
+
+.lp {
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--black);
+  background: #fff;
+}
+
+.lp h1, .lp h2, .lp h3 {
+  font-family: var(--display);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.lp :focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* ---------- buttons ---------- */
+
+.lp-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.lp-btn--gold { background: var(--yellow); color: var(--black); }
+.lp-btn--gold:hover { background: #fff; }
+.lp-btn--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+.lp-btn--ghost:hover { border-color: var(--yellow); color: var(--yellow); }
+
+/* ---------- hero ---------- */
+
+.lp-hero {
+  background:
+    radial-gradient(60% 80% at 85% 10%, rgba(240, 215, 114, 0.16), transparent 70%),
+    var(--black);
+  color: #fff;
+  padding: clamp(48px, 8vw, 104px) clamp(20px, 6vw, 80px) clamp(56px, 8vw, 112px);
+}
+
+.lp-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.lp-hero h1 {
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 12.5em;
+}
+
+.lp-hero__lead {
+  margin: 24px 0 0;
+  max-width: 34em;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* the preview: a real-looking chart that fills in once on load */
+
+.lp-previewwrap { position: relative; }
+
+/* golden retrievers peeking over the top edge of the preview card and of the closing bar */
+.lp-dog { position: absolute; display: block; width: 150px; height: auto; pointer-events: none; }
+.lp-dog--hero { right: 9%; top: -78px; }
+
+.lp-preview {
+  margin: 0;
+  padding: 22px 24px 20px;
+  border-radius: 20px;
+  background: var(--ink-2);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.7);
+}
+
+.lp-preview__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.lp-preview__tag {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.lp-bars { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+
+.lp-bars li {
+  display: grid;
+  grid-template-columns: 84px 1fr 24px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.lp-bars__label { color: rgba(255, 255, 255, 0.72); }
+.lp-bars__value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.lp-bars__track { height: 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+
+.lp-bars__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--yellow-deep), var(--yellow));
+  transform-origin: left center;
+  animation: lp-grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 90ms + 200ms);
+}
+
+@keyframes lp-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.lp-preview__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.lp-preview__stats dt { font-size: 13px; color: rgba(255, 255, 255, 0.6); }
+.lp-preview__stats dd { margin: 4px 0 0; font-family: var(--display); font-size: 26px; font-weight: 800; color: var(--yellow); }
+
+/* ---------- sections ---------- */
+
+.lp-section {
+  padding: clamp(56px, 8vw, 104px) clamp(20px, 6vw, 80px);
+}
+
+.lp-section--mist { background: var(--mist); }
+
+.lp-wrap { max-width: 1200px; margin: 0 auto; }
+
+.lp-section h2 {
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+/* steps: a real sequence, so they are numbered */
+
+.lp-steps {
+  list-style: none;
+  padding: 0;
+  margin-top: 40px;
+  margin-bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.lp-steps li { padding-top: 20px; border-top: 3px solid var(--yellow); }
+
+.lp-steps__n {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--yellow);
+  font-family: var(--display);
+  font-weight: 800;
+}
+
+.lp-steps h3 { margin: 16px 0 8px; font-size: 22px; font-weight: 800; }
+.lp-steps p { margin: 0; max-width: 28em; color: var(--grey); line-height: 1.6; }
+
+/* two-column sections: heading left, content right */
+
+.lp-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 6vw, 88px);
+  align-items: start;
+}
+
+.lp-views { list-style: none; margin: 0; padding: 0; }
+
+.lp-views li { padding: 20px 0; border-top: 1px solid rgba(30, 30, 30, 0.18); }
+.lp-views li:last-child { border-bottom: 1px solid rgba(30, 30, 30, 0.18); }
+.lp-views h3 { font-size: 20px; font-weight: 800; }
+.lp-views p { margin: 6px 0 0; max-width: 36em; color: var(--grey); line-height: 1.55; }
+
+/* roles table */
+
+.lp-roles__note { margin: 20px 0 0; max-width: 28em; color: var(--grey); line-height: 1.6; }
+
+.lp-table-wrap { overflow-x: auto; }
+
+.lp-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+
+.lp-table th, .lp-table td { padding: 14px 16px; text-align: center; border-bottom: 1px solid rgba(30, 30, 30, 0.14); }
+.lp-table thead th { background: var(--black); color: var(--yellow); font-weight: 600; font-size: 15px; white-space: nowrap; }
+.lp-table thead th:first-child, .lp-table tbody th { text-align: left; }
+.lp-table tbody th { font-weight: 700; white-space: nowrap; }
+.lp-table td { font-weight: 600; }
+.lp-no { color: #8a8686; font-weight: 400; }
+
+/* closing call to action */
+
+.lp-cta {
+  position: relative;
+  margin-top: 16px;
+  padding: clamp(40px, 6vw, 72px) clamp(20px, 6vw, 80px);
+  background: var(--black);
+  color: #fff;
+}
+
+.lp-dog--cta { right: clamp(20px, 12vw, 200px); top: -78px; transform: scaleX(-1); }
+
+/* Tung Tung Tung Sahur, sitting on the top edge of the closing banner */
+.lp-tung {
+  position: absolute;
+  left: clamp(20px, 8vw, 140px);
+  bottom: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+.lp-tung svg { display: block; width: 150px; height: auto; }
+.lp-tung__bubble {
+  position: relative;
+  margin-bottom: 52px;
+  padding: 7px 14px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--black);
+  border: 2px solid var(--black);
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.lp-tung__bubble::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  bottom: 8px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-left: 2px solid var(--black);
+  border-bottom: 2px solid var(--black);
+  transform: rotate(45deg);
+}
+
+.lp-cta__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.lp-cta h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 900px) {
+  .lp-previewwrap { margin-top: 56px; }
+  .lp-dog { width: 110px; }
+  .lp-dog--hero, .lp-dog--cta { top: -57px; }
+  .lp-tung svg { width: 110px; }
+  .lp-tung__bubble { margin-bottom: 38px; font-size: 13px; }
+  .lp-hero__inner, .lp-split { grid-template-columns: minmax(0, 1fr); }
+  .lp-steps { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .lp-bars li { grid-template-columns: 72px 1fr 22px; gap: 8px; font-size: 13px; }
+  .lp-btn { height: 48px; padding: 0 22px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-bars__fill { animation: none; }
+}
