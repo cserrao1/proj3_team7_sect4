@@ -8,11 +8,15 @@
     "build": "vite build",
     "preview": "vite preview",
     "server": "node server/index.js",
-    "server:watch": "node --watch server/index.js"
+    "server:watch": "node --watch server/index.js",
+    "make-admin": "node scripts/make-admin.js",
+    "reset-password": "node scripts/reset-password.js",
+    "test-email": "node scripts/send-test-email.js",
+    "test": "node scripts/run-tests.js",
+    "test:db": "node scripts/db-tests.mjs"
   },
   "dependencies": {
     "mysql2": "^3.11.0",
-    "pdfjs-dist": "5.4.296",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.9.0",
@@ -20,6 +24,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.0.0",
+    "playwright": "^1.64.1",
     "vite": "^7.1.0"
   },
   "allowScripts": {
